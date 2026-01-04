@@ -1,0 +1,33 @@
+[Unit]
+Description=BSC Node
+Documentation=https://docs.bnbchain.org
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=bsc
+Group=bsc
+
+ExecStart=/usr/local/bin/bsc \
+    --config /etc/bsc/config.toml \
+    --datadir /var/lib/bsc/data \
+    --cache 8000 \
+    --rpc.allow-unprotected-txs \
+    --txlookuplimit 0 \
+    --ws \
+    --syncmode snap \
+    --tries-verify-mode none \
+    --pruneancient \
+    --diffblock 5000
+
+Restart=on-failure
+RestartSec=10
+LimitNOFILE=500000
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=bsc
+
+[Install]
+WantedBy=multi-user.target
