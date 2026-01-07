@@ -32,7 +32,7 @@ BSC uses a Proof of Staked Authority (PoSA) consensus mechanism combining delega
 ## Quick Start
 
 ```bash
-git clone https://github.com/your-username/bsc-node.git
+git clone https://github.com/jaspreetsingh17/BSC-Node.git
 cd bsc-node
 chmod +x scripts/install.sh
 ./scripts/install.sh
